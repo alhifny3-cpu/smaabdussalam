@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>SIAKAD SMA Abdussalam Yayasan Abdussalam</title>
+  <title>SIAKAD SMA Abdussalam | Dashboard</title>
   <script>
     // Hapus otomatis Service Worker & Cache lama secara aman tanpa memicu error pada iframe sandbox
     try {
@@ -1358,6 +1358,147 @@
         width: 100% !important;
       }
     }
+  
+/* ===== SMA ABDUSSALAM: MODERN PURPLE DASHBOARD THEME ===== */
+:root {
+  --sidebar-bg: #34218F;
+  --sidebar-hover: rgba(255,255,255,.12);
+  --sidebar-text: #D9D4FF;
+  --primary: #6C4BEF;
+  --primary-dark: #4C32C5;
+  --primary-light: #8C73FF;
+  --primary-soft: #F0EDFF;
+  --emerald: #6C4BEF;
+  --emerald-light: #8064FF;
+  --emerald-soft: #F0EDFF;
+  --gold: #6C4BEF;
+  --gold-dark: #4C32C5;
+  --gold-soft: #F0EDFF;
+  --gold-icon-bg: #E5DEFF;
+  --bg-body: #F5F6FC;
+  --bg-surface: #FFFFFF;
+  --text-main: #25233A;
+  --text-muted: #85839A;
+  --border-color: #ECEAF4;
+  --radius: 17px;
+  --shadow: 0 8px 26px rgba(50, 35, 120, .07);
+}
+body.dark-mode {
+  --sidebar-bg: #24175F;
+  --sidebar-hover: rgba(255,255,255,.1);
+  --sidebar-text: #D9D4FF;
+  --primary-soft: #2E2459;
+  --emerald-soft: #2E2459;
+  --gold-soft: #2E2459;
+  --gold-icon-bg: #403277;
+  --bg-body: #151323;
+  --bg-surface: #201D32;
+  --text-main: #F5F3FF;
+  --text-muted: #B5B0CA;
+  --border-color: #37324C;
+}
+body { background: var(--bg-body); }
+.sidebar {
+  background: linear-gradient(180deg, #38249B 0%, #2D1D7C 100%);
+  color: #fff;
+  border-right: 0;
+  box-shadow: 5px 0 24px rgba(35, 22, 100, .12);
+}
+.sidebar-brand {
+  border-bottom: 1px solid rgba(255,255,255,.16);
+}
+.sidebar-brand .hamburger-btn {
+  color: #fff !important;
+  background: rgba(255,255,255,.12) !important;
+  border-color: rgba(255,255,255,.18) !important;
+}
+.nav-group-label { color: #BDB4F5; }
+.nav-item {
+  color: #DAD5FF;
+  border-radius: 12px;
+  margin: 2px 0;
+}
+.nav-item:hover {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+}
+.nav-item.active {
+  color: #39258E;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(18, 10, 75, .16);
+}
+.nav-item.active::before { display: none; }
+.nav-badge-pill {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+}
+.nav-item.active .nav-badge-pill {
+  color: #4C32C5;
+  background: #EEE9FF;
+}
+.top-header {
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 3px 16px rgba(40,30,90,.035);
+  backdrop-filter: blur(12px);
+}
+body.dark-mode .top-header { background: rgba(32,29,50,.94); }
+.main-content { padding-top: 24px; }
+.page-header h1 { letter-spacing: -.55px; }
+.card, .grad-card, .dashboard-bento-grid > *, .charts-grid > * {
+  border-radius: 18px;
+}
+.card {
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+.grad-card {
+  min-height: 158px;
+  box-shadow: 0 12px 25px rgba(48, 34, 120, .12);
+}
+.grad-green {
+  background: linear-gradient(135deg, #7560F5 0%, #5139CE 100%);
+}
+.grad-blue {
+  background: linear-gradient(135deg, #36BCEB 0%, #168BCB 100%);
+}
+.grad-purple {
+  background: linear-gradient(135deg, #9B7AFB 0%, #7550DF 100%);
+}
+.grad-orange {
+  background: linear-gradient(135deg, #FFB66F 0%, #F28B56 100%);
+}
+.btn-primary, .btn-gold {
+  background: linear-gradient(135deg, #7458EF, #5137C8);
+  border-color: #6248DA;
+}
+.btn-primary:hover, .btn-gold:hover {
+  background: linear-gradient(135deg, #6248DA, #432BB4);
+}
+.badge-aman {
+  background: #EEEAFE;
+  color: #6248D8;
+}
+.form-control:focus, input:focus, select:focus, textarea:focus {
+  border-color: #927EFF;
+  box-shadow: 0 0 0 3px rgba(117,88,239,.12);
+}
+@media (min-width: 1024px) {
+  :root { --sidebar-width: 236px; }
+  .sidebar { padding: 22px 14px; }
+  .main-content { padding: 24px 30px 48px; }
+}
+@media (max-width: 1023px) {
+  .sidebar {
+    background: linear-gradient(180deg, #38249B 0%, #2D1D7C 100%);
+  }
+}
+@media (max-width: 767px) {
+  .main-content { padding: 14px 13px 30px; }
+  .top-header { padding: 0 12px; }
+  .grad-card { min-height: 136px; }
+}
+
   </style>
 </head>
 <body>
