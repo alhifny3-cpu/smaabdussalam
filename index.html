@@ -1499,6 +1499,205 @@ body.dark-mode .top-header { background: rgba(32,29,50,.94); }
   .grad-card { min-height: 136px; }
 }
 
+  
+/* ===== SMA ABDUSSALAM — GREEN / TEAL ANALYTICS WORKSPACE ===== */
+:root {
+  --sidebar-width: 82px;
+  --sidebar-bg: #52BE70;
+  --sidebar-hover: rgba(255,255,255,.17);
+  --sidebar-text: #F0FFF4;
+  --primary: #168A83;
+  --primary-dark: #116E70;
+  --primary-light: #63C66D;
+  --primary-soft: #E7F7F1;
+  --emerald: #178F83;
+  --emerald-light: #67C86F;
+  --emerald-soft: #E8F7EC;
+  --gold: #168A83;
+  --gold-dark: #116E70;
+  --gold-soft: #E7F7F1;
+  --gold-icon-bg: #D9F1E0;
+  --bg-body: #EAF5F8;
+  --bg-surface: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --text-main: #202B34;
+  --text-muted: #84939A;
+  --border-color: #E7EEF0;
+  --radius: 18px;
+  --shadow: 0 8px 26px rgba(22, 80, 83, .07);
+}
+body { background: var(--bg-body); color: var(--text-main); }
+#app-wrapper { background: var(--bg-body); }
+.sidebar {
+  background: linear-gradient(180deg, #65C95F 0%, #39A96F 58%, #168A83 100%);
+  color: #fff;
+  border: 0;
+  box-shadow: 5px 0 25px rgba(22, 110, 90, .10);
+  padding: 18px 10px;
+}
+.sidebar-brand {
+  justify-content: center;
+  padding: 5px 0 20px;
+  border-bottom: 0;
+  margin-bottom: 12px;
+}
+.sidebar-brand .brand-logo-wrap { justify-content: center; }
+.sidebar-emblem { max-width: 52px; }
+.nav-menu { gap: 9px; }
+.nav-group-label { display: none; }
+.nav-item {
+  min-height: 48px;
+  justify-content: center;
+  padding: 10px 7px;
+  margin: 3px 0;
+  border-radius: 13px;
+  color: rgba(255,255,255,.92);
+  position: relative;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.nav-item .nav-item-left {
+  justify-content: center;
+  gap: 0;
+  font-size: 0;
+}
+.nav-item .nav-item-left i {
+  width: auto;
+  font-size: 20px;
+}
+.nav-item .nav-badge-pill { display: none; }
+.nav-item:hover {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.nav-item.active {
+  color: #137D75;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(15, 93, 77, .15);
+}
+.nav-item.active::before { display: none; }
+.sidebar-footer { border-top: 1px solid rgba(255,255,255,.24); padding-top: 12px; }
+.sidebar-footer .nav-item { color: #fff; }
+.sidebar-footer .nav-item:hover { background: rgba(255,255,255,.18); }
+.top-header {
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid #E4EEF0;
+  box-shadow: 0 3px 18px rgba(30,90,90,.035);
+  backdrop-filter: blur(14px);
+}
+.header-greeting { color: #24343B; font-weight: 750; }
+.top-search-box {
+  background: #F4F8F8;
+  border: 1px solid #E7EEEE;
+  border-radius: 12px;
+}
+.top-icon-btn {
+  border-radius: 12px;
+  background: #F7FAFA;
+  border-color: #E9F0F0;
+}
+.workspace-layout {
+  background: #EAF5F8;
+}
+.main-content {
+  padding: 22px 28px 48px;
+}
+.page-header { margin-bottom: 22px; }
+.page-header h1 {
+  color: #1F3037;
+  font-size: 25px;
+  letter-spacing: -.65px;
+}
+.page-header p { color: #82939A; }
+.card {
+  background: #fff;
+  border: 1px solid rgba(222,235,235,.9);
+  border-radius: 19px;
+  box-shadow: 0 8px 26px rgba(28,83,86,.055);
+  padding: 20px;
+}
+.card-title { color: #27373C; }
+.gradient-kpi-grid { gap: 15px; }
+.grad-card {
+  min-height: 150px;
+  border-radius: 19px;
+  padding: 19px;
+  box-shadow: 0 10px 22px rgba(26,100,92,.12);
+}
+.grad-green {
+  background: linear-gradient(140deg, #67C86B 0%, #2EAA82 100%);
+}
+.grad-blue {
+  background: linear-gradient(140deg, #4CC7C1 0%, #168A83 100%);
+}
+.grad-purple {
+  background: linear-gradient(140deg, #72C7A0 0%, #299A83 100%);
+}
+.grad-orange {
+  background: linear-gradient(140deg, #F2C47A 0%, #E49A63 100%);
+}
+.grad-card-icon {
+  border-radius: 15px;
+  background: rgba(255,255,255,.22);
+}
+.dashboard-bento-grid, .charts-grid { gap: 17px; }
+.edu-list-row { border-bottom-color: #EDF2F2; }
+.btn-primary, .btn-gold {
+  color: #fff;
+  background: linear-gradient(135deg, #249D86, #137C7C);
+  border-color: #168A83;
+}
+.btn-primary:hover, .btn-gold:hover {
+  background: linear-gradient(135deg, #168A83, #116E70);
+}
+.badge-aman { background: #E6F7EA; color: #278B57; }
+.form-control:focus, input:focus, select:focus, textarea:focus {
+  border-color: #56B99A;
+  box-shadow: 0 0 0 3px rgba(68,184,137,.13);
+}
+@media (min-width: 1024px) {
+  .sidebar {
+    width: 82px;
+    left: 0 !important;
+    align-items: stretch;
+  }
+  .top-header { left: 82px; }
+  .workspace-layout { margin-left: 82px; }
+  .main-content { max-width: 1680px; padding: 24px 30px 48px; }
+  .gradient-kpi-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .dashboard-bento-grid, .charts-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 1023px) {
+  .sidebar {
+    width: 270px;
+    left: -280px;
+    padding: 20px 16px;
+  }
+  .sidebar-brand { justify-content: space-between; }
+  .sidebar-emblem { max-width: 150px; }
+  .nav-item { justify-content: flex-start; padding: 11px 12px; }
+  .nav-item .nav-item-left { justify-content: flex-start; gap: 12px; font-size: 13px; }
+  .nav-item .nav-item-left i { width: 18px; font-size: 15px; }
+  .nav-item .nav-badge-pill { display: inline-flex; }
+  .nav-group-label { display: block; }
+  .sidebar-footer { border-top: 1px solid rgba(255,255,255,.24); }
+  .top-header { left: 0; }
+  .workspace-layout { margin-left: 0; }
+  .main-content { padding: 16px 15px 34px; }
+}
+@media (max-width: 767px) {
+  .main-content { padding: 14px 12px 28px; }
+  .page-header h1 { font-size: 21px; }
+  .gradient-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .grad-card { min-height: 132px; padding: 14px; }
+  .grad-card-value { font-size: 26px; }
+  .dashboard-bento-grid, .charts-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 390px) {
+  .gradient-kpi-grid { grid-template-columns: 1fr; }
+  .header-greeting { font-size: 13px; }
+}
+
   </style>
 </head>
 <body>
