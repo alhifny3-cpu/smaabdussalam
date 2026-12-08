@@ -152,6 +152,20 @@
       flex-shrink: 0;
     }
 
+
+    .login-logo-emblem img,
+    .sidebar-emblem img,
+    .kop-logo-box img {
+      display:block;
+      width:100%;
+      height:auto;
+      max-height:150px;
+      object-fit:contain;
+      margin:0 auto;
+    }
+    .kop-logo-box img { max-height:105px; }
+    .login-logo-emblem img { max-height:145px; }
+
     .login-brand h1 {
       font-size: 20px;
       color: #0F172A;
@@ -1891,6 +1905,38 @@ body { background: var(--bg-body); color: var(--text-main); }
   .grad-card { min-height:132px !important; padding:12px !important; }
   .grad-card-value { font-size:24px !important; }
   .mobile-bottom-nav { left:8px; right:8px; }
+}
+
+
+/* Identitas sekolah — konsisten dengan dashboard desktop dan aplikasi HP */
+.school-brand-card { margin-bottom: 16px; }
+.school-brand-layout { display:flex; align-items:center; gap:22px; }
+.school-logo-preview-wrap { display:flex; flex-direction:column; align-items:center; gap:8px; flex:0 0 150px; }
+.school-logo-preview {
+  width:124px; height:124px; border-radius:24px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(145deg,#EEF5FF,#DCEAFF); border:1px dashed #A8C8F8; overflow:hidden;
+  color:#4F8FF0; font-size:38px;
+}
+.school-logo-preview img { width:100%; height:100%; object-fit:contain; padding:8px; background:#fff; }
+.school-logo-caption { color:var(--text-muted); font-size:11px; text-align:center; }
+.school-logo-controls { min-width:0; flex:1; }
+.school-logo-help { color:var(--text-muted); font-size:12px; line-height:1.6; margin:0 0 12px; }
+.school-logo-actions { display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin-bottom:10px; }
+.school-logo-pick { display:inline-flex; align-items:center; cursor:pointer; }
+.school-logo-file-name { color:var(--text-muted); font-size:11px; overflow-wrap:anywhere; }
+@media (max-width:767px) {
+  #page-pengaturan .page-header { margin-bottom:14px !important; }
+  #page-pengaturan .page-header h1 { font-size:21px !important; }
+  #page-pengaturan .card { border-radius:21px !important; padding:16px !important; }
+  #page-pengaturan .school-brand-layout { flex-direction:column; align-items:stretch; gap:14px; }
+  #page-pengaturan .school-logo-preview-wrap { flex:0 0 auto; }
+  #page-pengaturan .school-logo-preview { width:112px; height:112px; border-radius:22px; }
+  #page-pengaturan .school-logo-actions { display:grid; grid-template-columns:1fr 1fr; }
+  #page-pengaturan .school-logo-actions .btn,
+  #page-pengaturan .school-logo-pick { min-height:44px; justify-content:center; width:100%; }
+  #page-pengaturan .form-grid { grid-template-columns:1fr !important; gap:12px !important; }
+  #page-pengaturan .form-group.full-span { grid-column:1/-1; }
+  #page-pengaturan .action-bar .btn { width:100%; min-height:46px; }
 }
 
 </style>
@@ -4287,6 +4333,32 @@ body { background: var(--bg-body); color: var(--text-main); }
             </div>
           </div>
 
+          <div class="card school-brand-card">
+            <div class="card-title"><span><i class="fa-solid fa-image" style="color:#4F8FF0"></i> Identitas & Logo Sekolah</span></div>
+            <div class="school-brand-layout">
+              <div class="school-logo-preview-wrap">
+                <div class="school-logo-preview" id="school-logo-preview">
+                  <i class="fa-solid fa-school"></i>
+                </div>
+                <span class="school-logo-caption">Pratinjau logo sekolah</span>
+              </div>
+              <div class="school-logo-controls">
+                <p class="school-logo-help">Unggah logo resmi SMA Abdussalam. Logo akan digunakan otomatis pada halaman login, sidebar, kop rapor, kop surat, dan laporan kepala sekolah.</p>
+                <div class="school-logo-actions">
+                  <label for="school-logo-file" class="btn btn-primary school-logo-pick">
+                    <i class="fa-solid fa-upload"></i> Pilih Logo
+                  </label>
+                  <input type="file" id="school-logo-file" accept="image/png,image/jpeg,image/webp" hidden>
+                  <button type="button" class="btn btn-gold" id="btn-upload-school-logo" disabled>
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Simpan Logo
+                  </button>
+                </div>
+                <small class="school-logo-help">Format PNG, JPG, atau WebP. Maksimal 1 MB. Hanya Admin yang dapat mengganti logo.</small>
+                <div id="school-logo-file-name" class="school-logo-file-name">Belum ada file dipilih.</div>
+              </div>
+            </div>
+          </div>
+
           <div class="card">
             <div class="card-title"><span>Konfigurasi Umum Sekolah</span></div>
             <form id="form-pengaturan" onsubmit="return false;">
@@ -4482,10 +4554,22 @@ body { background: var(--bg-body); color: var(--text-main); }
 
     function renderSchoolEmblems() {
       const slots = ['login-emblem-slot', 'sidebar-emblem-slot', 'kop-rapor-emblem-slot', 'kop-surat-emblem-slot', 'kop-kepsek-emblem-slot'];
+      const logoUrl = (APP_STATE && APP_STATE.bundle && APP_STATE.bundle.pengaturan && APP_STATE.bundle.pengaturan.logoUrl) || '';
       slots.forEach(function(id, idx) {
         const el = document.getElementById(id);
-        if (el) el.innerHTML = getAlAzharEmblemSvg('emblem-' + idx);
+        if (!el) return;
+        if (logoUrl && /^https:\/\/drive\.google\.com\//i.test(logoUrl)) {
+          el.innerHTML = '<img src="' + escapeHtml(logoUrl) + '" alt="Logo SMA Abdussalam" loading="lazy" referrerpolicy="no-referrer">';
+        } else {
+          el.innerHTML = getAlAzharEmblemSvg('emblem-' + idx);
+        }
       });
+      const preview = document.getElementById('school-logo-preview');
+      if (preview) {
+        preview.innerHTML = logoUrl && /^https:\/\/drive\.google\.com\//i.test(logoUrl)
+          ? '<img src="' + escapeHtml(logoUrl) + '" alt="Pratinjau logo sekolah">'
+          : '<i class="fa-solid fa-school"></i>';
+      }
     }
 
     /* ===== BRIDGE KOMUNIKASI SERVER GAS & GITHUB DIRECT API ===== */
@@ -4809,6 +4893,7 @@ body { background: var(--bg-body); color: var(--text-main); }
       document.getElementById('btn-export-rekap-guru').addEventListener('click', exportRekapGuruCsv);
 
       document.getElementById('form-pengaturan').addEventListener('submit', handleSavePengaturan);
+      setupSchoolLogoUploader_();
       document.getElementById('form-user-account').addEventListener('submit', handleSaveUserAccount);
       document.getElementById('btn-reset-user-form').addEventListener('click', resetUserAccountForm);
 
@@ -5088,6 +5173,7 @@ body { background: var(--bg-body); color: var(--text-main); }
       const gasUrlEl = document.getElementById('set-gas-url');
       if (gasUrlEl) gasUrlEl.value = getActiveGasApiUrl_();
       renderTableUserAccounts();
+      renderSchoolEmblems();
     }
 
     /* ===== MANAJEMEN AKUN USER LOGIN ===== */
@@ -7200,6 +7286,65 @@ body { background: var(--bg-body); color: var(--text-main); }
           '<td data-label="Dinas Luar">' + dl + '</td>' +
           '<td data-label="Total"><strong>' + tot + '</strong></td>';
         tbodyGuru.appendChild(trG);
+      });
+    }
+
+
+    let pendingSchoolLogoDataUrl_ = '';
+    function setupSchoolLogoUploader_() {
+      const input = document.getElementById('school-logo-file');
+      const button = document.getElementById('btn-upload-school-logo');
+      const name = document.getElementById('school-logo-file-name');
+      if (!input || !button || input.dataset.bound === '1') return;
+      input.dataset.bound = '1';
+      input.addEventListener('change', function() {
+        const file = input.files && input.files[0];
+        pendingSchoolLogoDataUrl_ = '';
+        button.disabled = true;
+        if (!file) { name.textContent = 'Belum ada file dipilih.'; renderSchoolEmblems(); return; }
+        if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
+          Swal.fire('Format tidak didukung', 'Pilih file PNG, JPG, atau WebP.', 'warning');
+          input.value = ''; return;
+        }
+        if (file.size > 1024 * 1024) {
+          Swal.fire('File terlalu besar', 'Ukuran logo maksimal 1 MB.', 'warning');
+          input.value = ''; return;
+        }
+        const reader = new FileReader();
+        reader.onload = function() {
+          pendingSchoolLogoDataUrl_ = String(reader.result || '');
+          const preview = document.getElementById('school-logo-preview');
+          if (preview) preview.innerHTML = '<img src="' + pendingSchoolLogoDataUrl_ + '" alt="Pratinjau logo baru">';
+          name.textContent = file.name;
+          button.disabled = false;
+        };
+        reader.onerror = function() {
+          Swal.fire('Gagal membaca file', 'Silakan pilih ulang file logo.', 'error');
+        };
+        reader.readAsDataURL(file);
+      });
+      button.addEventListener('click', function() {
+        if (!pendingSchoolLogoDataUrl_) return;
+        button.disabled = true;
+        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengunggah...';
+        const file = input.files && input.files[0];
+        callGasServer('uploadSchoolLogo', [{
+          dataUrl: pendingSchoolLogoDataUrl_,
+          fileName: file ? file.name.replace(/\.[^.]+$/, '') : 'logo-sma-abdussalam'
+        }], function(res) {
+          if (res && res.pengaturan) APP_STATE.bundle.pengaturan = res.pengaturan;
+          pendingSchoolLogoDataUrl_ = '';
+          input.value = '';
+          button.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Simpan Logo';
+          button.disabled = true;
+          if (name) name.textContent = 'Logo berhasil disimpan.';
+          renderSchoolEmblems();
+          Swal.fire('Logo diperbarui', res.message || 'Logo sekolah berhasil diperbarui.', 'success');
+        }, function(err) {
+          button.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Simpan Logo';
+          button.disabled = false;
+          Swal.fire('Gagal mengunggah logo', err.message || 'Periksa koneksi dan izin Google Drive.', 'error');
+        });
       });
     }
 
